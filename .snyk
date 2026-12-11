@@ -176,36 +176,36 @@ ignore:
         reason: 'se agregó para Prometheus. Solo se exponen health, info y prometheus, no hay env ni heapdump, y el arreglo requiere Boot 4.'
         expires: '2027-03-31T00:00:00.000Z'
     # Netty (nuevas vulnerabilidades de Snyk, via WebFlux)
-    SNYK-JAVA-IONETTY-23842086:
-      - '*':
-          reason: 'Netty (netty-codec-http, netty-codec, netty-codec-dns, netty-codec-http2) llega por spring-boot-starter-webflux. Snyk indica que el arreglo requiere migrar a Spring Boot 4. No lo aplicamos ahora porque eso podría llevar a generar más errores dentro del código y conflicto con las versiones. Después de la entrega, se evaluará empezar la migración.'
-          expires: '2027-03-31T00:00:00.000Z'
-    SNYK-JAVA-IONETTY-23842088:
-      - '*':
-          reason: 'Netty (netty-codec-http, netty-codec, netty-codec-dns, netty-codec-http2) llega por spring-boot-starter-webflux. Snyk indica que el arreglo requiere migrar a Spring Boot 4. No lo aplicamos ahora porque eso podría llevar a generar más errores dentro del código y conflicto con las versiones. Después de la entrega, se evaluará empezar la migración.'
-          expires: '2027-03-31T00:00:00.000Z'
-    SNYK-JAVA-IONETTY-23844682:
-      - '*':
-          reason: 'Netty (netty-codec-http, netty-codec, netty-codec-dns, netty-codec-http2) llega por spring-boot-starter-webflux. Snyk indica que el arreglo requiere migrar a Spring Boot 4. No lo aplicamos ahora porque eso podría llevar a generar más errores dentro del código y conflicto con las versiones. Después de la entrega, se evaluará empezar la migración.'
-          expires: '2027-03-31T00:00:00.000Z'
-    SNYK-JAVA-IONETTY-23844712:
-      - '*':
-          reason: 'Netty (netty-codec-http, netty-codec, netty-codec-dns, netty-codec-http2) llega por spring-boot-starter-webflux. Snyk indica que el arreglo requiere migrar a Spring Boot 4. No lo aplicamos ahora porque eso podría llevar a generar más errores dentro del código y conflicto con las versiones. Después de la entrega, se evaluará empezar la migración.'
-          expires: '2027-03-31T00:00:00.000Z'
-    SNYK-JAVA-IONETTY-23844826:
-      - '*':
-          reason: 'Netty (netty-codec-http, netty-codec, netty-codec-dns, netty-codec-http2) llega por spring-boot-starter-webflux. Snyk indica que el arreglo requiere migrar a Spring Boot 4. No lo aplicamos ahora porque eso podría llevar a generar más errores dentro del código y conflicto con las versiones. Después de la entrega, se evaluará empezar la migración.'
-          expires: '2027-03-31T00:00:00.000Z'
-    SNYK-JAVA-IONETTY-23844827:
-      - '*':
-          reason: 'Netty (netty-codec-http, netty-codec, netty-codec-dns, netty-codec-http2) llega por spring-boot-starter-webflux. Snyk indica que el arreglo requiere migrar a Spring Boot 4. No lo aplicamos ahora porque eso podría llevar a generar más errores dentro del código y conflicto con las versiones. Después de la entrega, se evaluará empezar la migración.'
-          expires: '2027-03-31T00:00:00.000Z'
-    SNYK-JAVA-IONETTY-23844828:
-      - '*':
-          reason: 'Netty (netty-codec-http, netty-codec, netty-codec-dns, netty-codec-http2) llega por spring-boot-starter-webflux. Snyk indica que el arreglo requiere migrar a Spring Boot 4. No lo aplicamos ahora porque eso podría llevar a generar más errores dentro del código y conflicto con las versiones. Después de la entrega, se evaluará empezar la migración.'
-          expires: '2027-03-31T00:00:00.000Z'
-    # jjwt
-    SNYK-JAVA-IOJSONWEBTOKEN-23387390:
-      - '*':
-          reason: 'ESCRIBE AQUI TU JUSTIFICACION'
-          expires: '2027-03-31T00:00:00.000Z'
+  SNYK-JAVA-IONETTY-23842086:
+    - '*':
+        reason: 'Netty (netty-codec-http, netty-codec, netty-codec-dns, netty-codec-http2) llega por spring-boot-starter-webflux. Snyk indica que el arreglo requiere migrar a Spring Boot 4. No lo aplicamos ahora porque eso podría llevar a generar más errores dentro del código y conflicto con las versiones. Después de la entrega, se evaluará empezar la migración.'
+        expires: '2027-03-31T00:00:00.000Z'
+  SNYK-JAVA-IONETTY-23842088:
+    - '*':
+        reason: 'Netty (netty-codec-http, netty-codec, netty-codec-dns, netty-codec-http2) llega por spring-boot-starter-webflux. Snyk indica que el arreglo requiere migrar a Spring Boot 4. No lo aplicamos ahora porque eso podría llevar a generar más errores dentro del código y conflicto con las versiones. Después de la entrega, se evaluará empezar la migración.'
+        expires: '2027-03-31T00:00:00.000Z'
+  SNYK-JAVA-IONETTY-23844682:
+    - '*':
+        reason: 'Netty (netty-codec-http, netty-codec, netty-codec-dns, netty-codec-http2) llega por spring-boot-starter-webflux. Snyk indica que el arreglo requiere migrar a Spring Boot 4. No lo aplicamos ahora porque eso podría llevar a generar más errores dentro del código y conflicto con las versiones. Después de la entrega, se evaluará empezar la migración.'
+        expires: '2027-03-31T00:00:00.000Z'
+  SNYK-JAVA-IONETTY-23844712:
+    - '*':
+        reason: 'Netty (netty-codec-http, netty-codec, netty-codec-dns, netty-codec-http2) llega por spring-boot-starter-webflux. Snyk indica que el arreglo requiere migrar a Spring Boot 4. No lo aplicamos ahora porque eso podría llevar a generar más errores dentro del código y conflicto con las versiones. Después de la entrega, se evaluará empezar la migración.'
+        expires: '2027-03-31T00:00:00.000Z'
+  SNYK-JAVA-IONETTY-23844826:
+    - '*':
+        reason: 'Netty (netty-codec-http, netty-codec, netty-codec-dns, netty-codec-http2) llega por spring-boot-starter-webflux. Snyk indica que el arreglo requiere migrar a Spring Boot 4. No lo aplicamos ahora porque eso podría llevar a generar más errores dentro del código y conflicto con las versiones. Después de la entrega, se evaluará empezar la migración.'
+        expires: '2027-03-31T00:00:00.000Z'
+  SNYK-JAVA-IONETTY-23844827:
+    - '*':
+        reason: 'Netty (netty-codec-http, netty-codec, netty-codec-dns, netty-codec-http2) llega por spring-boot-starter-webflux. Snyk indica que el arreglo requiere migrar a Spring Boot 4. No lo aplicamos ahora porque eso podría llevar a generar más errores dentro del código y conflicto con las versiones. Después de la entrega, se evaluará empezar la migración.'
+        expires: '2027-03-31T00:00:00.000Z'
+  SNYK-JAVA-IONETTY-23844828:
+    - '*':
+        reason: 'Netty (netty-codec-http, netty-codec, netty-codec-dns, netty-codec-http2) llega por spring-boot-starter-webflux. Snyk indica que el arreglo requiere migrar a Spring Boot 4. No lo aplicamos ahora porque eso podría llevar a generar más errores dentro del código y conflicto con las versiones. Después de la entrega, se evaluará empezar la migración.'
+        expires: '2027-03-31T00:00:00.000Z'
+  # jjwt
+  SNYK-JAVA-IOJSONWEBTOKEN-23387390:
+    - '*':
+        reason: 'ESCRIBE AQUI TU JUSTIFICACION'
+        expires: '2027-03-31T00:00:00.000Z'
