@@ -27,6 +27,9 @@ spec:
     metadata:
       labels:
         app: mysql
+        # MySQL queda fuera del mesh: su protocolo (el servidor habla primero)
+        # no se lleva bien con el proxy de Istio
+        sidecar.istio.io/inject: "false"
     spec:
       enableServiceLinks: false
       containers:

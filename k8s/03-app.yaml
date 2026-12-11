@@ -19,6 +19,19 @@ spec:
     metadata:
       labels:
         app: ms-productos
+      annotations:
+        # El trafico hacia MySQL (3306) no pasa por el sidecar: el init container
+        # que espera a MySQL corre antes que el proxy y MySQL esta fuera del mesh
+        traffic.sidecar.istio.io/excludeOutboundPorts: "3306"
+        # La aplicacion no arranca hasta que el sidecar este listo
+        proxy.istio.io/config: '{ "holdApplicationUntilProxyStarts": true }'
+        # Recursos del sidecar (cuentan para el HPA, por eso se mantienen bajos)
+        sidecar.istio.io/proxyCPU: "50m"
+        sidecar.istio.io/proxyMemory: "64Mi"
+        # Istio mezcla estas metricas de Actuator con las del sidecar para Prometheus
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "9095"
+        prometheus.io/path: "/actuator/prometheus"
     spec:
       enableServiceLinks: false
       # Espera a que MySQL acepte conexiones antes de arrancar (Flyway migra al iniciar)
@@ -51,8 +64,8 @@ spec:
           securityContext:
             runAsUser: 1001
             allowPrivilegeEscalation: false
-          # Probes TCP por ahora. Cuando Javier agregue Actuator, cambiar a httpGet
-          # sobre /actuator/health/readiness y /actuator/health/liveness.
+          # Probes sobre Actuator. Con Istio, el sidecar reescribe estas probes
+          # para que el kubelet las siga pudiendo consultar con mTLS estricto.
           startupProbe:
             httpGet:
               path: /actuator/health/liveness
