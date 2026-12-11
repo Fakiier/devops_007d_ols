@@ -38,6 +38,18 @@ Ramas utilizadas en este repositorio:
 - `feature/ajustes-seguridad-menores`: vencimiento de excepciones de Snyk, clave de Grafana y Dependabot
 - `fix/sonar-excluir-scripts-cobertura`: ajuste del análisis de Sonar
 - `docs/readme-eft`: actualización de esta documentación
+- `feature/istio-aceptacion`: service mesh con Istio y pruebas de aceptación antes de producción
+- `feature/ajustes-finales-eft`: pruebas dentro del contenedor, Sonar en Pull Requests y auditoría en el CI
+
+### Comparación con otros modelos de ramificación
+
+| Modelo | Cómo funciona | Cuándo conviene en un equipo en la nube | Limitación |
+|---|---|---|---|
+| **GitFlow** (el que usamos) | Ramas permanentes `main` y `develop`; ramas temporales `feature/*`, `hotfix/*` y `release/*` | Entregas por versiones, con un entorno de integración (staging) separado de producción y revisión antes de cada paso | Más ramas y merges; puede volverse lento si se publica muchas veces al día |
+| **GitHub Flow** | Una sola rama permanente (`main`); cada cambio sale de una rama corta y vuelve por Pull Request, que se despliega al aprobarse | Equipos que despliegan continuamente un solo producto, con buena cobertura de pruebas | No tiene una rama de integración: cada merge debe estar listo para producción |
+| **Trunk-based development** | Todos integran a `main` (el *trunk*) varias veces al día con ramas de horas o sin ramas; lo incompleto se oculta con *feature flags* | Equipos con mucha automatización y CI/CD muy rápido | Exige pruebas automatizadas muy completas y disciplina; un error llega a `main` de inmediato |
+
+En nuestro pipeline, GitFlow se refleja directamente en el CI/CD: `develop` despliega en **staging** y corre las pruebas de aceptación, y `main` despliega en **producción** con aprobación de un revisor.
 
 ## 3. Convenciones de Commits y Naming de Ramas
 
@@ -48,7 +60,20 @@ Ramas utilizadas en este repositorio:
 - `docs:` cambios de documentación
 - `chore:` configuración del entorno
 
-**Naming de ramas:** `feature/<nombre>` para nuevas funcionalidades y `hotfix/<nombre>` para arreglos urgentes.
+Cada mensaje describe qué cambió y por qué (por ejemplo, `feat: Istio en el despliegue y pruebas de aceptacion antes de produccion`), y cuando el cambio lo requiere se agrega un cuerpo con el detalle de la configuración y las decisiones tomadas.
+
+**Naming de ramas:**
+
+| Rama | Sale de | Vuelve a (por Pull Request) | Uso |
+|---|---|---|---|
+| `main` | — | — | Versión estable; cada push despliega en producción con aprobación |
+| `develop` | `main` | `main` | Integración; cada push despliega en staging y corre las pruebas de aceptación |
+| `feature/<nombre>` | `develop` | `develop` | Nueva funcionalidad o mejora del pipeline |
+| `fix/<nombre>` | `develop` | `develop` | Corrección que no es urgente |
+| `docs/<nombre>` | `develop` | `develop` | Cambios solo de documentación |
+| `hotfix/<nombre>` | `main` | `main` y `develop` | Arreglo urgente sobre producción |
+
+Los nombres van en minúsculas, con palabras separadas por guiones y describen el cambio (por ejemplo, `feature/escalabilidad-k8s`). Ninguna rama se modifica directamente: todo entra por Pull Request con el pipeline en verde y la aprobación del otro integrante.
 
 ## 4. Estrategia de Revisión de Pull Requests
 
@@ -113,16 +138,17 @@ aplicación se guardan en los volúmenes `mysql_data` y `app_logs`, así que no 
 
 El repositorio cuenta con un workflow en `.github/workflows/ci.yml` que se ejecuta
 automáticamente con cada `push` a ramas `feature/**`, `develop` y `main`, y con cada
-`pull request` hacia `develop` o `main`. Usa Java 21 (distribución Temurin) y tiene ocho jobs:
+`pull request` hacia `develop` o `main`. Usa Java 21 (distribución Temurin) y tiene nueve jobs:
 
 | Job | Qué hace |
 |---|---|
 | `build` | Descarga el código, configura Java 21 y compila el proyecto con Maven |
 | `test` | Ejecuta las pruebas unitarias, verifica la cobertura mínima de JaCoCo (80% de líneas), genera el reporte HTML y lo sube como artefacto |
-| `docker-build` | Construye la imagen con Buildx sin publicarla y la escanea con Trivy: informa las vulnerabilidades altas y críticas, y falla si hay alguna crítica que no esté aceptada en `.trivyignore` |
+| `docker-build` | Ejecuta las **pruebas unitarias dentro del contenedor** (etapa `test` del Dockerfile), construye la imagen con Buildx sin publicarla y la escanea con Trivy: informa las vulnerabilidades altas y críticas, y falla si hay alguna crítica que no esté aceptada en `.trivyignore` |
+| `audit` | Ejecuta `scripts/audit-repository.ps1`, que verifica 17 controles de cumplimiento del repositorio (permisos mínimos, escaneos, contenedor sin root, límites de recursos, mTLS, etc.); falla si alguno no se cumple |
 | `security` | Analiza las dependencias con Snyk (`snyk test`) y el código con Snyk Code; falla si hay vulnerabilidades altas o críticas que no estén aceptadas en `.snyk` |
 | `secrets-scan` | Busca secretos en todo el historial del repositorio con gitleaks; falla si encuentra alguno que no esté en `.gitleaksignore` |
-| `push-ghcr` | Publica la imagen en ghcr.io (solo en `push` a `develop` o `main`, y solo si `build`, `test`, `security`, `secrets-scan` y `docker-build` pasan) |
+| `push-ghcr` | Publica la imagen en ghcr.io (solo en `push` a `develop` o `main`, y solo si `build`, `test`, `security`, `secrets-scan`, `docker-build` y `audit` pasan) |
 | `deploy-staging` | En `push` a `develop` o `main`: descarga la imagen publicada, levanta un clúster de Kubernetes (kind) con Istio, despliega MySQL y `ms-productos` (`scripts/k8s-deploy.sh`), ejecuta las **pruebas de aceptación** a través del gateway de Istio (`scripts/acceptance-tests.sh`), publica las métricas del mesh y registra la trazabilidad. Entorno `staging` |
 | `deploy-production` | Solo en `push` a `main` y **solo si `deploy-staging` pasó**: requiere la aprobación de un revisor (environment `production`), despliega la misma imagen en un clúster con Istio, hace una prueba de humo y registra la trazabilidad |
 
@@ -153,6 +179,8 @@ flowchart TD
     C --> K
     K --> E
     S --> E
+    A --> AU[audit: controles de cumplimiento]
+    AU --> E
     E --> F[deploy-staging: Kind + Istio]
     F --> T[Pruebas de aceptación vía Istio]
     T -->|solo main| R{Aprobación del revisor}
@@ -264,7 +292,9 @@ Si un solo criterio falla, el job `deploy-staging` falla y `deploy-production` n
 
 El workflow `.github/workflows/sonar.yml` ejecuta las pruebas, genera el reporte de cobertura de JaCoCo y envía el análisis a SonarQube Cloud. Está configurado con `sonar.qualitygate.wait=true`, así que el job falla si el *quality gate* no se cumple.
 
-**Limitación del plan gratuito:** SonarQube Cloud, en su plan gratuito, solo analiza la rama principal del proyecto (`main`). Por eso este workflow se ejecuta únicamente con los `push` a `main`; en las ramas `feature/*` y en los Pull Requests la calidad se controla con Snyk y con el umbral de cobertura de JaCoCo del job `test`. La condición de calidad de Sonar (por ejemplo, la calificación de seguridad del código nuevo) se evalúa cuando el trabajo llega a `main`.
+**Cuándo se ejecuta:** en cada Pull Request hacia `main` y en cada push a `main`. Como el repositorio es público, el plan gratuito de SonarQube Cloud permite analizar los Pull Requests. En las ramas `feature/*` y en los Pull Requests a `develop`, la calidad se controla con Snyk y con el umbral de cobertura de JaCoCo del job `test`.
+
+**Cómo bloquea el despliegue:** el check `sonar-scan` es obligatorio en la protección de la rama `main`. Si el quality gate falla en el Pull Request, no se puede hacer merge a `main` y, por lo tanto, no se despliega en producción.
 
 **Decisión que permite tomar:** si el quality gate falla (calificación de seguridad menor a A, cobertura o duplicación fuera de umbral), el cambio no se considera listo para entrega y se corrige antes de aprobarlo. Como buena práctica de seguridad, las acciones de terceros del workflow de Sonar están fijadas por hash de commit.
 
@@ -302,7 +332,8 @@ El microservicio expone métricas con Spring Boot Actuator y Micrometer en `/act
 |---|---|---|
 | Snyk (`security`) | Job del CI en cada push y Pull Request | Si hay vulnerabilidades altas o críticas sin justificar en `.snyk`, no se publica ni se despliega la imagen |
 | JaCoCo (`test`) | Job del CI; mínimo de 80% de líneas | Si la cobertura baja del mínimo, el job falla y no hay merge ni despliegue |
-| SonarQube Cloud (`sonar-scan`) | Workflow `sonar.yml` en la rama principal | Si el quality gate falla, el cambio se corrige antes de entregarse |
+| SonarQube Cloud (`sonar-scan`) | Workflow `sonar.yml` en cada Pull Request y push a `main` | Si el quality gate falla, el Pull Request no se puede mergear a `main` y no llega a producción |
+| Auditoría (`audit`) | Job del CI con `scripts/audit-repository.ps1` | Si un control de cumplimiento falla, no se publica ni se despliega la imagen |
 | Kubernetes (`deploy-staging`, `deploy-production`) | Kind efímero dentro de GitHub Actions y despliegue local independiente | Si los pods no quedan listos o la prueba de humo falla, el job falla |
 | Istio | Sidecar en cada pod de `ms-productos`, gateway de entrada, mTLS y reglas de tráfico | Si una réplica responde errores seguidos, sale del balanceo; las métricas por código de respuesta muestran si el servicio se degrada |
 | Pruebas de aceptación | Job `deploy-staging`, a través del gateway de Istio | Si un criterio falla, no se despliega en producción |
@@ -323,6 +354,14 @@ mvnw.cmd clean test
 
 El reporte de cobertura queda en target/site/jacoco/index.html
 
+**Pruebas dentro del contenedor:** el Dockerfile tiene una etapa `test` que ejecuta `mvn test` (incluida la cobertura mínima de JaCoCo) dentro de la imagen de Maven. El job `docker-build` la construye antes que la imagen final, así que las pruebas se ejecutan en el mismo entorno en que se compila la aplicación. Para correrlas localmente:
+
+```
+docker build --target test .
+```
+
+La imagen final no incluye esta etapa: solo lleva el JRE y el `.jar`.
+
 Para generar el reporte HTML localmente:
 
 ```
@@ -340,6 +379,8 @@ El pipeline publica la imagen en GitHub Container Registry:
 docker pull ghcr.io/fakiier/devops_007d_ols:develop
 ```
 
+**Por qué GitHub Container Registry y no Docker Hub:** la pauta menciona Docker Hub, pero el equipo no tiene cuenta. GHCR cumple el mismo rol (registro de imágenes públicas) con ventajas para este proyecto: se autentica con el `GITHUB_TOKEN` del propio workflow, sin guardar credenciales externas como secretos; la imagen queda asociada al repositorio y a cada commit; y los permisos se controlan desde el mismo workflow (`packages: write` solo en el job `push-ghcr`). Publicar también en Docker Hub solo requeriría agregar `docker/login-action` con un token de Docker Hub guardado en los secrets.
+
 ## 9. Declaración de Uso de Inteligencia Artificial
 
 **Herramientas utilizadas:** Claude (Anthropic) y ChatGPT (OpenAI).
@@ -350,7 +391,7 @@ docker pull ghcr.io/fakiier/devops_007d_ols:develop
 - **Evaluación 2:** apoyo en la revisión de la rúbrica, configuración del análisis de seguridad con Snyk, Dependabot, controles de calidad y diagnóstico de errores del pipeline.
 - **Evaluación 3:** apoyo en la configuración y revisión de manifiestos de Kubernetes (`k8s/`), instalación y uso de Kind, validación del despliegue local, diagnóstico de errores de GitHub Actions y Kubernetes, revisión de la observabilidad con Prometheus, Grafana, Loki y Alloy, y redacción y corrección de secciones del README.
 
-- **Evaluación Final Transversal:** apoyo en la revisión de la pauta, en la configuración de réplicas, HPA y probes de Kubernetes, en el escaneo de la imagen con Trivy y de secretos con gitleaks, en la externalización de la clave JWT, en el diagnóstico de errores de GitHub Actions, Snyk y SonarQube Cloud, y en la redacción de secciones del README.
+- **Evaluación Final Transversal:** apoyo en la revisión de la pauta, en la configuración de réplicas, HPA y probes de Kubernetes, en el escaneo de la imagen con Trivy y de secretos con gitleaks, en la externalización de la clave JWT, en la configuración de Istio y de las pruebas de aceptación, en la etapa de pruebas dentro del contenedor, en la ampliación del script de auditoría, en el diagnóstico de errores de GitHub Actions, Snyk y SonarQube Cloud, y en la redacción de secciones del README.
 
 **Cómo se validó:** las sugerencias entregadas por estas herramientas fueron revisadas por los integrantes del equipo. Los comandos y configuraciones se probaron en el entorno local y los resultados se contrastaron con las ejecuciones de GitHub Actions. Las decisiones técnicas, la implementación final y las justificaciones de las excepciones de seguridad fueron responsabilidad del equipo.
 
