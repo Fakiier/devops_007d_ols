@@ -18,6 +18,7 @@
 		<spring-cloud.version>2025.0.0</spring-cloud.version>
 		<flyway.version>11.8.1</flyway.version>
 		<commons-lang3.version>3.18.0</commons-lang3.version>
+		<netty.version>4.1.137.Final</netty.version>
 		<jackson-bom.version>2.21.7</jackson-bom.version>
 		<httpclient5.version>5.6.4</httpclient5.version>
 		<tomcat.version>10.1.61</tomcat.version>
