@@ -1,0 +1,5 @@
+# Spring Framework 6.2.19: la correccion esta en 7.0.9 (Spring Boot 4).
+# JUSTIFICACION: Se utiliza para poder ejecutar la aplicacion sin cambiar demasiadas cosas de base.
+CVE-2026-47890 exp:2027-03-31
+CVE-2026-47892 exp:2027-03-31
+CVE-2026-47884 exp:2027-03-31

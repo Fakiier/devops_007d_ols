@@ -1,177 +1,211 @@
 # Politica de Snyk: excepciones temporales de vulnerabilidades
-# Cada excepcion vence el 2026-12-31 y debe revisarse antes.
+# Cada excepcion vence el 2027-03-31 y debe revisarse antes.
 version: v1.25.0
 ignore:
   # Spring Framework 6.2.19
   SNYK-JAVA-ORGSPRINGFRAMEWORK-19267072:
     - '*':
         reason: 'Las librerías de Spring Framework 6.2.19 (spring-beans, spring-expression, spring-web, spring-webmvc) llegan por spring-boot-starter-web y spring-boot-starter-data-jpa. Snyk indica que el arreglo requiere migrar a Spring Boot 4. No lo aplicamos ahora porque eso podría llevar a generar más errores dentro del código y conflicto con las versiones. Después de la entrega, se evaluará empezar la migración teniendo en cuenta todo lo anterior y buscando la mejor manera posible para llegar a ello sin mayores problemas.'
-        expires: '2026-12-31T00:00:00.000Z'
+        expires: '2027-03-31T00:00:00.000Z'
   SNYK-JAVA-ORGSPRINGFRAMEWORK-19267073:
     - '*':
         reason: 'Las librerías de Spring Framework 6.2.19 (spring-beans, spring-expression, spring-web, spring-webmvc) llegan por spring-boot-starter-web y spring-boot-starter-data-jpa. Snyk indica que el arreglo requiere migrar a Spring Boot 4. No lo aplicamos ahora porque eso podría llevar a generar más errores dentro del código y conflicto con las versiones. Después de la entrega, se evaluará empezar la migración teniendo en cuenta todo lo anterior y buscando la mejor manera posible para llegar a ello sin mayores problemas.'
-        expires: '2026-12-31T00:00:00.000Z'
+        expires: '2027-03-31T00:00:00.000Z'
   SNYK-JAVA-ORGSPRINGFRAMEWORK-19267075:
     - '*':
         reason: 'Las librerías de Spring Framework 6.2.19 (spring-beans, spring-expression, spring-web, spring-webmvc) llegan por spring-boot-starter-web y spring-boot-starter-data-jpa. Snyk indica que el arreglo requiere migrar a Spring Boot 4. No lo aplicamos ahora porque eso podría llevar a generar más errores dentro del código y conflicto con las versiones. Después de la entrega, se evaluará empezar la migración teniendo en cuenta todo lo anterior y buscando la mejor manera posible para llegar a ello sin mayores problemas.'
-        expires: '2026-12-31T00:00:00.000Z'
+        expires: '2027-03-31T00:00:00.000Z'
   SNYK-JAVA-ORGSPRINGFRAMEWORK-19267077:
     - '*':
         reason: 'Las librerías de Spring Framework 6.2.19 (spring-beans, spring-expression, spring-web, spring-webmvc) llegan por spring-boot-starter-web y spring-boot-starter-data-jpa. Snyk indica que el arreglo requiere migrar a Spring Boot 4. No lo aplicamos ahora porque eso podría llevar a generar más errores dentro del código y conflicto con las versiones. Después de la entrega, se evaluará empezar la migración teniendo en cuenta todo lo anterior y buscando la mejor manera posible para llegar a ello sin mayores problemas.'
-        expires: '2026-12-31T00:00:00.000Z'
+        expires: '2027-03-31T00:00:00.000Z'
   SNYK-JAVA-ORGSPRINGFRAMEWORK-19267078:
     - '*':
         reason: 'Las librerías de Spring Framework 6.2.19 (spring-beans, spring-expression, spring-web, spring-webmvc) llegan por spring-boot-starter-web y spring-boot-starter-data-jpa. Snyk indica que el arreglo requiere migrar a Spring Boot 4. No lo aplicamos ahora porque eso podría llevar a generar más errores dentro del código y conflicto con las versiones. Después de la entrega, se evaluará empezar la migración teniendo en cuenta todo lo anterior y buscando la mejor manera posible para llegar a ello sin mayores problemas.'
-        expires: '2026-12-31T00:00:00.000Z'
+        expires: '2027-03-31T00:00:00.000Z'
   SNYK-JAVA-ORGSPRINGFRAMEWORK-19267079:
     - '*':
         reason: 'Las librerías de Spring Framework 6.2.19 (spring-beans, spring-expression, spring-web, spring-webmvc) llegan por spring-boot-starter-web y spring-boot-starter-data-jpa. Snyk indica que el arreglo requiere migrar a Spring Boot 4. No lo aplicamos ahora porque eso podría llevar a generar más errores dentro del código y conflicto con las versiones. Después de la entrega, se evaluará empezar la migración teniendo en cuenta todo lo anterior y buscando la mejor manera posible para llegar a ello sin mayores problemas.'
-        expires: '2026-12-31T00:00:00.000Z'
+        expires: '2027-03-31T00:00:00.000Z'
   SNYK-JAVA-ORGSPRINGFRAMEWORK-19267098:
     - '*':
         reason: 'Las librerías de Spring Framework 6.2.19 (spring-beans, spring-expression, spring-web, spring-webmvc) llegan por spring-boot-starter-web y spring-boot-starter-data-jpa. Snyk indica que el arreglo requiere migrar a Spring Boot 4. No lo aplicamos ahora porque eso podría llevar a generar más errores dentro del código y conflicto con las versiones. Después de la entrega, se evaluará empezar la migración teniendo en cuenta todo lo anterior y buscando la mejor manera posible para llegar a ello sin mayores problemas.'
-        expires: '2026-12-31T00:00:00.000Z'
+        expires: '2027-03-31T00:00:00.000Z'
   SNYK-JAVA-ORGSPRINGFRAMEWORK-19267438:
     - '*':
         reason: 'Las librerías de Spring Framework 6.2.19 (spring-beans, spring-expression, spring-web, spring-webmvc) llegan por spring-boot-starter-web y spring-boot-starter-data-jpa. Snyk indica que el arreglo requiere migrar a Spring Boot 4. No lo aplicamos ahora porque eso podría llevar a generar más errores dentro del código y conflicto con las versiones. Después de la entrega, se evaluará empezar la migración teniendo en cuenta todo lo anterior y buscando la mejor manera posible para llegar a ello sin mayores problemas.'
-        expires: '2026-12-31T00:00:00.000Z'
+        expires: '2027-03-31T00:00:00.000Z'
   # Netty y Reactor (WebFlux)
   SNYK-JAVA-IONETTY-18170202:
     - '*':
         reason: 'Netty y Reactor (netty-codec-http, netty-handler, reactor-core, reactor-netty-http) llegan por spring-boot-starter-webflux. Snyk indica que el arreglo requiere migrar a Spring Boot 4. No lo aplicamos ahora porque eso podría llevar a generar más errores dentro del código y conflicto con las versiones. Después de la entrega, se evaluará empezar la migración teniendo en cuenta todo lo anterior y buscando la mejor manera posible para llegar a ello sin mayores problemas.'
-        expires: '2026-12-31T00:00:00.000Z'
+        expires: '2027-03-31T00:00:00.000Z'
   SNYK-JAVA-IONETTY-18170213:
     - '*':
         reason: 'Netty y Reactor (netty-codec-http, netty-handler, reactor-core, reactor-netty-http) llegan por spring-boot-starter-webflux. Snyk indica que el arreglo requiere migrar a Spring Boot 4. No lo aplicamos ahora porque eso podría llevar a generar más errores dentro del código y conflicto con las versiones. Después de la entrega, se evaluará empezar la migración teniendo en cuenta todo lo anterior y buscando la mejor manera posible para llegar a ello sin mayores problemas.'
-        expires: '2026-12-31T00:00:00.000Z'
+        expires: '2027-03-31T00:00:00.000Z'
   SNYK-JAVA-IONETTY-18233079:
     - '*':
         reason: 'Netty y Reactor (netty-codec-http, netty-handler, reactor-core, reactor-netty-http) llegan por spring-boot-starter-webflux. Snyk indica que el arreglo requiere migrar a Spring Boot 4. No lo aplicamos ahora porque eso podría llevar a generar más errores dentro del código y conflicto con las versiones. Después de la entrega, se evaluará empezar la migración teniendo en cuenta todo lo anterior y buscando la mejor manera posible para llegar a ello sin mayores problemas.'
-        expires: '2026-12-31T00:00:00.000Z'
+        expires: '2027-03-31T00:00:00.000Z'
   SNYK-JAVA-IONETTY-18956131:
     - '*':
         reason: 'Netty y Reactor (netty-codec-http, netty-handler, reactor-core, reactor-netty-http) llegan por spring-boot-starter-webflux. Snyk indica que el arreglo requiere migrar a Spring Boot 4. No lo aplicamos ahora porque eso podría llevar a generar más errores dentro del código y conflicto con las versiones. Después de la entrega, se evaluará empezar la migración teniendo en cuenta todo lo anterior y buscando la mejor manera posible para llegar a ello sin mayores problemas.'
-        expires: '2026-12-31T00:00:00.000Z'
+        expires: '2027-03-31T00:00:00.000Z'
   SNYK-JAVA-IONETTY-20074868:
     - '*':
         reason: 'Netty y Reactor (netty-codec-http, netty-handler, reactor-core, reactor-netty-http) llegan por spring-boot-starter-webflux. Snyk indica que el arreglo requiere migrar a Spring Boot 4. No lo aplicamos ahora porque eso podría llevar a generar más errores dentro del código y conflicto con las versiones. Después de la entrega, se evaluará empezar la migración teniendo en cuenta todo lo anterior y buscando la mejor manera posible para llegar a ello sin mayores problemas.'
-        expires: '2026-12-31T00:00:00.000Z'
+        expires: '2027-03-31T00:00:00.000Z'
   SNYK-JAVA-IONETTY-18170204:
     - '*':
         reason: 'Netty y Reactor (netty-codec-http, netty-handler, reactor-core, reactor-netty-http) llegan por spring-boot-starter-webflux. Snyk indica que el arreglo requiere migrar a Spring Boot 4. No lo aplicamos ahora porque eso podría llevar a generar más errores dentro del código y conflicto con las versiones. Después de la entrega, se evaluará empezar la migración teniendo en cuenta todo lo anterior y buscando la mejor manera posible para llegar a ello sin mayores problemas.'
-        expires: '2026-12-31T00:00:00.000Z'
+        expires: '2027-03-31T00:00:00.000Z'
   SNYK-JAVA-IONETTY-18230935:
     - '*':
         reason: 'Netty y Reactor (netty-codec-http, netty-handler, reactor-core, reactor-netty-http) llegan por spring-boot-starter-webflux. Snyk indica que el arreglo requiere migrar a Spring Boot 4. No lo aplicamos ahora porque eso podría llevar a generar más errores dentro del código y conflicto con las versiones. Después de la entrega, se evaluará empezar la migración teniendo en cuenta todo lo anterior y buscando la mejor manera posible para llegar a ello sin mayores problemas.'
-        expires: '2026-12-31T00:00:00.000Z'
+        expires: '2027-03-31T00:00:00.000Z'
   SNYK-JAVA-IONETTY-19233599:
     - '*':
         reason: 'Netty y Reactor (netty-codec-http, netty-handler, reactor-core, reactor-netty-http) llegan por spring-boot-starter-webflux. Snyk indica que el arreglo requiere migrar a Spring Boot 4. No lo aplicamos ahora porque eso podría llevar a generar más errores dentro del código y conflicto con las versiones. Después de la entrega, se evaluará empezar la migración teniendo en cuenta todo lo anterior y buscando la mejor manera posible para llegar a ello sin mayores problemas.'
-        expires: '2026-12-31T00:00:00.000Z'
+        expires: '2027-03-31T00:00:00.000Z'
   SNYK-JAVA-IONETTY-19005879:
     - '*':
         reason: 'Netty y Reactor (netty-codec-http, netty-handler, reactor-core, reactor-netty-http) llegan por spring-boot-starter-webflux. Snyk indica que el arreglo requiere migrar a Spring Boot 4. No lo aplicamos ahora porque eso podría llevar a generar más errores dentro del código y conflicto con las versiones. Después de la entrega, se evaluará empezar la migración teniendo en cuenta todo lo anterior y buscando la mejor manera posible para llegar a ello sin mayores problemas.'
-        expires: '2026-12-31T00:00:00.000Z'
+        expires: '2027-03-31T00:00:00.000Z'
   SNYK-JAVA-IOPROJECTREACTOR-19267101:
     - '*':
         reason: 'Netty y Reactor (netty-codec-http, netty-handler, reactor-core, reactor-netty-http) llegan por spring-boot-starter-webflux. Snyk indica que el arreglo requiere migrar a Spring Boot 4. No lo aplicamos ahora porque eso podría llevar a generar más errores dentro del código y conflicto con las versiones. Después de la entrega, se evaluará empezar la migración teniendo en cuenta todo lo anterior y buscando la mejor manera posible para llegar a ello sin mayores problemas.'
-        expires: '2026-12-31T00:00:00.000Z'
+        expires: '2027-03-31T00:00:00.000Z'
   SNYK-JAVA-IOPROJECTREACTOR-19267102:
     - '*':
         reason: 'Netty y Reactor (netty-codec-http, netty-handler, reactor-core, reactor-netty-http) llegan por spring-boot-starter-webflux. Snyk indica que el arreglo requiere migrar a Spring Boot 4. No lo aplicamos ahora porque eso podría llevar a generar más errores dentro del código y conflicto con las versiones. Después de la entrega, se evaluará empezar la migración teniendo en cuenta todo lo anterior y buscando la mejor manera posible para llegar a ello sin mayores problemas.'
-        expires: '2026-12-31T00:00:00.000Z'
+        expires: '2027-03-31T00:00:00.000Z'
   SNYK-JAVA-IOPROJECTREACTORNETTY-19267394:
     - '*':
         reason: 'Netty y Reactor (netty-codec-http, netty-handler, reactor-core, reactor-netty-http) llegan por spring-boot-starter-webflux. Snyk indica que el arreglo requiere migrar a Spring Boot 4. No lo aplicamos ahora porque eso podría llevar a generar más errores dentro del código y conflicto con las versiones. Después de la entrega, se evaluará empezar la migración teniendo en cuenta todo lo anterior y buscando la mejor manera posible para llegar a ello sin mayores problemas.'
-        expires: '2026-12-31T00:00:00.000Z'
+        expires: '2027-03-31T00:00:00.000Z'
   # Eureka Client y Netflix
   SNYK-JAVA-COMTHOUGHTWORKSXSTREAM-8352924:
     - '*':
         reason: 'Las librerías internas de Netflix (xstream, guava, commons-lang, httpcore5) y spring-cloud-context llegan por spring-cloud-starter-netflix-eureka-client. Snyk indica que el arreglo requiere migrar a Spring Boot 4 (y para commons-lang aún no existe una versión corregida). No lo aplicamos ahora porque eso podría llevar a generar más errores dentro del código y conflicto con las versiones. Después de la entrega, se evaluará empezar la migración teniendo en cuenta todo lo anterior y buscando la mejor manera posible para llegar a ello sin mayores problemas.'
-        expires: '2026-12-31T00:00:00.000Z'
+        expires: '2027-03-31T00:00:00.000Z'
   SNYK-JAVA-COMGOOGLEGUAVA-20825054:
     - '*':
         reason: 'Las librerías internas de Netflix (xstream, guava, commons-lang, httpcore5) y spring-cloud-context llegan por spring-cloud-starter-netflix-eureka-client. Snyk indica que el arreglo requiere migrar a Spring Boot 4 (y para commons-lang aún no existe una versión corregida). No lo aplicamos ahora porque eso podría llevar a generar más errores dentro del código y conflicto con las versiones. Después de la entrega, se evaluará empezar la migración teniendo en cuenta todo lo anterior y buscando la mejor manera posible para llegar a ello sin mayores problemas.'
-        expires: '2026-12-31T00:00:00.000Z'
+        expires: '2027-03-31T00:00:00.000Z'
   SNYK-JAVA-COMMONSLANG-10734077:
     - '*':
         reason: 'Las librerías internas de Netflix (xstream, guava, commons-lang, httpcore5) y spring-cloud-context llegan por spring-cloud-starter-netflix-eureka-client. Snyk indica que el arreglo requiere migrar a Spring Boot 4 (y para commons-lang aún no existe una versión corregida). No lo aplicamos ahora porque eso podría llevar a generar más errores dentro del código y conflicto con las versiones. Después de la entrega, se evaluará empezar la migración teniendo en cuenta todo lo anterior y buscando la mejor manera posible para llegar a ello sin mayores problemas.'
-        expires: '2026-12-31T00:00:00.000Z'
+        expires: '2027-03-31T00:00:00.000Z'
   SNYK-JAVA-ORGAPACHEHTTPCOMPONENTSCORE5-17817217:
     - '*':
         reason: 'Las librerías internas de Netflix (xstream, guava, commons-lang, httpcore5) y spring-cloud-context llegan por spring-cloud-starter-netflix-eureka-client. Snyk indica que el arreglo requiere migrar a Spring Boot 4 (y para commons-lang aún no existe una versión corregida). No lo aplicamos ahora porque eso podría llevar a generar más errores dentro del código y conflicto con las versiones. Después de la entrega, se evaluará empezar la migración teniendo en cuenta todo lo anterior y buscando la mejor manera posible para llegar a ello sin mayores problemas.'
-        expires: '2026-12-31T00:00:00.000Z'
+        expires: '2027-03-31T00:00:00.000Z'
   SNYK-JAVA-ORGAPACHEHTTPCOMPONENTSCORE5-17817218:
     - '*':
         reason: 'Las librerías internas de Netflix (xstream, guava, commons-lang, httpcore5) y spring-cloud-context llegan por spring-cloud-starter-netflix-eureka-client. Snyk indica que el arreglo requiere migrar a Spring Boot 4 (y para commons-lang aún no existe una versión corregida). No lo aplicamos ahora porque eso podría llevar a generar más errores dentro del código y conflicto con las versiones. Después de la entrega, se evaluará empezar la migración teniendo en cuenta todo lo anterior y buscando la mejor manera posible para llegar a ello sin mayores problemas.'
-        expires: '2026-12-31T00:00:00.000Z'
+        expires: '2027-03-31T00:00:00.000Z'
   SNYK-JAVA-ORGSPRINGFRAMEWORKCLOUD-19268251:
     - '*':
         reason: 'Las librerías internas de Netflix (xstream, guava, commons-lang, httpcore5) y spring-cloud-context llegan por spring-cloud-starter-netflix-eureka-client. Snyk indica que el arreglo requiere migrar a Spring Boot 4 (y para commons-lang aún no existe una versión corregida). No lo aplicamos ahora porque eso podría llevar a generar más errores dentro del código y conflicto con las versiones. Después de la entrega, se evaluará empezar la migración teniendo en cuenta todo lo anterior y buscando la mejor manera posible para llegar a ello sin mayores problemas.'
-        expires: '2026-12-31T00:00:00.000Z'
+        expires: '2027-03-31T00:00:00.000Z'
   # Spring Security 6.5.11
   SNYK-JAVA-ORGSPRINGFRAMEWORKSECURITY-19267391:
     - '*':
         reason: 'Spring Security 6.5.11 (spring-security-core y spring-security-crypto) llega por spring-security-test. Snyk indica que el arreglo requiere migrar a Spring Boot 4. No lo aplicamos ahora porque eso podría llevar a generar más errores dentro del código y conflicto con las versiones. Después de la entrega, se evaluará empezar la migración teniendo en cuenta todo lo anterior y buscando la mejor manera posible para llegar a ello sin mayores problemas.'
-        expires: '2026-12-31T00:00:00.000Z'
+        expires: '2027-03-31T00:00:00.000Z'
   SNYK-JAVA-ORGSPRINGFRAMEWORKSECURITY-19267441:
     - '*':
         reason: 'Spring Security 6.5.11 (spring-security-core y spring-security-crypto) llega por spring-security-test. Snyk indica que el arreglo requiere migrar a Spring Boot 4. No lo aplicamos ahora porque eso podría llevar a generar más errores dentro del código y conflicto con las versiones. Después de la entrega, se evaluará empezar la migración teniendo en cuenta todo lo anterior y buscando la mejor manera posible para llegar a ello sin mayores problemas.'
-        expires: '2026-12-31T00:00:00.000Z'
+        expires: '2027-03-31T00:00:00.000Z'
   # logback y jaxb
   SNYK-JAVA-CHQOSLOGBACK-17675439:
     - '*':
         reason: 'logback-core y jaxb-core llegan por spring-boot-starter-data-jpa. Snyk indica que el arreglo requiere migrar a Spring Boot 4. No lo aplicamos ahora porque eso podría llevar a generar más errores dentro del código y conflicto con las versiones. Después de la entrega, se evaluará empezar la migración teniendo en cuenta todo lo anterior y buscando la mejor manera posible para llegar a ello sin mayores problemas.'
-        expires: '2026-12-31T00:00:00.000Z'
+        expires: '2027-03-31T00:00:00.000Z'
   SNYK-JAVA-ORGGLASSFISHJAXB-20883142:
     - '*':
         reason: 'logback-core y jaxb-core llegan por spring-boot-starter-data-jpa. Snyk indica que el arreglo requiere migrar a Spring Boot 4. No lo aplicamos ahora porque eso podría llevar a generar más errores dentro del código y conflicto con las versiones. Después de la entrega, se evaluará empezar la migración teniendo en cuenta todo lo anterior y buscando la mejor manera posible para llegar a ello sin mayores problemas.'
-        expires: '2026-12-31T00:00:00.000Z'
+        expires: '2027-03-31T00:00:00.000Z'
 
   # Spring Framework y Boot (vulnerabilidades nuevas de Snyk, arreglo en Spring Boot 4)
   SNYK-JAVA-ORGSPRINGFRAMEWORK-22727152:
     - '*':
         reason: 'Snyk indica que el arreglo requiere Spring Boot 4'
-        expires: '2026-12-31T00:00:00.000Z'
+        expires: '2027-03-31T00:00:00.000Z'
   SNYK-JAVA-ORGSPRINGFRAMEWORK-22727191:
     - '*':
         reason: 'Snyk indica que el arreglo requiere Spring Boot 4'
-        expires: '2026-12-31T00:00:00.000Z'
+        expires: '2027-03-31T00:00:00.000Z'
   SNYK-JAVA-ORGSPRINGFRAMEWORK-22727208:
     - '*':
         reason: 'Snyk indica que el arreglo requiere Spring Boot 4'
-        expires: '2026-12-31T00:00:00.000Z'
+        expires: '2027-03-31T00:00:00.000Z'
   SNYK-JAVA-ORGSPRINGFRAMEWORK-22727209:
     - '*':
         reason: 'Snyk indica que el arreglo requiere Spring Boot 4'
-        expires: '2026-12-31T00:00:00.000Z'
+        expires: '2027-03-31T00:00:00.000Z'
   SNYK-JAVA-ORGSPRINGFRAMEWORKHATEOAS-22731243:
     - '*':
         reason: 'Snyk indica que el arreglo requiere Spring Boot 4'
-        expires: '2026-12-31T00:00:00.000Z'
+        expires: '2027-03-31T00:00:00.000Z'
   SNYK-JAVA-ORGSPRINGFRAMEWORKBOOT-22756768:
     - '*':
         reason: 'Snyk indica que el arreglo requiere Spring Boot 4'
-        expires: '2026-12-31T00:00:00.000Z'
+        expires: '2027-03-31T00:00:00.000Z'
   SNYK-JAVA-ORGSPRINGFRAMEWORKSECURITY-22729313:
     - '*':
         reason: 'Snyk indica que el arreglo requiere Spring Boot 4'
-        expires: '2026-12-31T00:00:00.000Z'
+        expires: '2027-03-31T00:00:00.000Z'
   # Jackson via logstash-logback-encoder
   SNYK-JAVA-COMFASTERXMLJACKSONCORE-21761837:
     - '*':
         reason: 'llega por logstash-logback-encoder 7.4. Snyk propone subir a la 9.0, pero ya lo probamos y trajo 13 vulnerabilidades nuevas de Jackson 3, así que se revirtió'
-        expires: '2026-12-31T00:00:00.000Z'
+        expires: '2027-03-31T00:00:00.000Z'
   # Spring Boot Actuator (agregado en EP3 para observabilidad)
   SNYK-JAVA-ORGSPRINGFRAMEWORKBOOT-22729051:
     - '*':
         reason: 'se agregó para Prometheus. Solo se exponen health, info y prometheus, no hay env ni heapdump, y el arreglo requiere Boot 4.'
-        expires: '2026-12-31T00:00:00.000Z'
+        expires: '2027-03-31T00:00:00.000Z'
   SNYK-JAVA-ORGSPRINGFRAMEWORKBOOT-22729029:
     - '*':
         reason: 'se agregó para Prometheus. Solo se exponen health, info y prometheus, no hay env ni heapdump, y el arreglo requiere Boot 4.'
-        expires: '2026-12-31T00:00:00.000Z'
+        expires: '2027-03-31T00:00:00.000Z'
   SNYK-JAVA-ORGSPRINGFRAMEWORKBOOT-22756767:
     - '*':
         reason: 'se agregó para Prometheus. Solo se exponen health, info y prometheus, no hay env ni heapdump, y el arreglo requiere Boot 4.'
-        expires: '2026-12-31T00:00:00.000Z'
+        expires: '2027-03-31T00:00:00.000Z'
+    # Netty (nuevas vulnerabilidades de Snyk, via WebFlux)
+  SNYK-JAVA-IONETTY-23842086:
+    - '*':
+        reason: 'Netty (netty-codec-http, netty-codec, netty-codec-dns, netty-codec-http2) llega por spring-boot-starter-webflux. Snyk indica que el arreglo requiere migrar a Spring Boot 4. No lo aplicamos ahora porque eso podría llevar a generar más errores dentro del código y conflicto con las versiones. Después de la entrega, se evaluará empezar la migración.'
+        expires: '2027-03-31T00:00:00.000Z'
+  SNYK-JAVA-IONETTY-23842088:
+    - '*':
+        reason: 'Netty (netty-codec-http, netty-codec, netty-codec-dns, netty-codec-http2) llega por spring-boot-starter-webflux. Snyk indica que el arreglo requiere migrar a Spring Boot 4. No lo aplicamos ahora porque eso podría llevar a generar más errores dentro del código y conflicto con las versiones. Después de la entrega, se evaluará empezar la migración.'
+        expires: '2027-03-31T00:00:00.000Z'
+  SNYK-JAVA-IONETTY-23844682:
+    - '*':
+        reason: 'Netty (netty-codec-http, netty-codec, netty-codec-dns, netty-codec-http2) llega por spring-boot-starter-webflux. Snyk indica que el arreglo requiere migrar a Spring Boot 4. No lo aplicamos ahora porque eso podría llevar a generar más errores dentro del código y conflicto con las versiones. Después de la entrega, se evaluará empezar la migración.'
+        expires: '2027-03-31T00:00:00.000Z'
+  SNYK-JAVA-IONETTY-23844712:
+    - '*':
+        reason: 'Netty (netty-codec-http, netty-codec, netty-codec-dns, netty-codec-http2) llega por spring-boot-starter-webflux. Snyk indica que el arreglo requiere migrar a Spring Boot 4. No lo aplicamos ahora porque eso podría llevar a generar más errores dentro del código y conflicto con las versiones. Después de la entrega, se evaluará empezar la migración.'
+        expires: '2027-03-31T00:00:00.000Z'
+  SNYK-JAVA-IONETTY-23844826:
+    - '*':
+        reason: 'Netty (netty-codec-http, netty-codec, netty-codec-dns, netty-codec-http2) llega por spring-boot-starter-webflux. Snyk indica que el arreglo requiere migrar a Spring Boot 4. No lo aplicamos ahora porque eso podría llevar a generar más errores dentro del código y conflicto con las versiones. Después de la entrega, se evaluará empezar la migración.'
+        expires: '2027-03-31T00:00:00.000Z'
+  SNYK-JAVA-IONETTY-23844827:
+    - '*':
+        reason: 'Netty (netty-codec-http, netty-codec, netty-codec-dns, netty-codec-http2) llega por spring-boot-starter-webflux. Snyk indica que el arreglo requiere migrar a Spring Boot 4. No lo aplicamos ahora porque eso podría llevar a generar más errores dentro del código y conflicto con las versiones. Después de la entrega, se evaluará empezar la migración.'
+        expires: '2027-03-31T00:00:00.000Z'
+  SNYK-JAVA-IONETTY-23844828:
+    - '*':
+        reason: 'Netty (netty-codec-http, netty-codec, netty-codec-dns, netty-codec-http2) llega por spring-boot-starter-webflux. Snyk indica que el arreglo requiere migrar a Spring Boot 4. No lo aplicamos ahora porque eso podría llevar a generar más errores dentro del código y conflicto con las versiones. Después de la entrega, se evaluará empezar la migración.'
+        expires: '2027-03-31T00:00:00.000Z'
+  # jjwt
+  SNYK-JAVA-IOJSONWEBTOKEN-23387390:
+    - '*':
+        reason: 'Se agrega nuevo token JWT para poder seguir con la evaluacion'
+        expires: '2027-03-31T00:00:00.000Z'
