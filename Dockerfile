@@ -1,5 +1,5 @@
 # Etapa base: descarga dependencias y copia el codigo (se reutiliza en las demas etapas)
-FROM maven:3.9-eclipse-temurin-21 AS base
+FROM maven:3.10.0-eclipse-temurin-27 AS base
 WORKDIR /app
 COPY pom.xml .
 RUN mvn dependency:go-offline -B
