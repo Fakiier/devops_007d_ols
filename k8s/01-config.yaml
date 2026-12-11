@@ -21,3 +21,4 @@ metadata:
 type: Opaque
 stringData:
   MYSQL_ROOT_PASSWORD: "cambiar-esta-clave"
+  JWT_SECRET: cambiar-jwt-secret-0123456789abcdef0123

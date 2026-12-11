@@ -1,0 +1,8 @@
+# sonar.projectKey es un identificador publico, no un secreto
+fe5acda8ef6c0353284193583f65477e79f3a69f:.github/workflows/sonar.yml:generic-api-key:50
+7b92638537dabcbc3c6fb09e8e5e9d13ca743cf3:.github/workflows/sonar.yml:generic-api-key:50
+# valores de clave usados solo en pruebas
+da3310b592a322e9e0ad043f08b5ec55f3dff65b:src/test/java/com/example/ms_productos/security/jwt/JwtServiceTest.java:generic-api-key:16
+c52788aff30eea0aaa1dc172f7c1d3a130716fa4:src/test/resources/application-test.properties:generic-api-key:12
+# clave real antigua del application.properties: ROTADA, ya no se usa
+c52788aff30eea0aaa1dc172f7c1d3a130716fa4:src/main/resources/application.properties:generic-api-key:27
