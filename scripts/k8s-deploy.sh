@@ -19,8 +19,8 @@ kubectl patch -n kube-system deployment metrics-server --type=json \
   -p '[{"op":"add","path":"/spec/template/spec/containers/0/args/-","value":"--kubelet-insecure-tls"}]'
 
 echo "==> Istio ${ISTIO_VERSION}"
-if [ ! -d "istio-${ISTIO_VERSION}" ]; then
-  curl -sSfL "https://github.com/istio/istio/releases/download/${ISTIO_VERSION}/istio-${ISTIO_VERSION}-linux-amd64.tar.gz" | tar -xz
+if [[ ! -d "istio-${ISTIO_VERSION}" ]]; then
+  curl -sSfL --proto "=https" --tlsv1.2 "https://github.com/istio/istio/releases/download/${ISTIO_VERSION}/istio-${ISTIO_VERSION}-linux-amd64.tar.gz" | tar -xz
 fi
 ISTIOCTL="./istio-${ISTIO_VERSION}/bin/istioctl"
 "$ISTIOCTL" version --remote=false
