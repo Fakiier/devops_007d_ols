@@ -207,5 +207,5 @@ ignore:
   # jjwt
   SNYK-JAVA-IOJSONWEBTOKEN-23387390:
     - '*':
-        reason: 'ESCRIBE AQUI TU JUSTIFICACION'
+        reason: 'Se agrega nuevo token JWT para poder seguir con la evaluacion'
         expires: '2027-03-31T00:00:00.000Z'
