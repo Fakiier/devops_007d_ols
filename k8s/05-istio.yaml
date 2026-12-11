@@ -1,0 +1,94 @@
+# Service mesh con Istio para ms-productos.
+# Requiere Istio instalado en el cluster (istioctl install --set profile=demo -y).
+# El pipeline lo instala en el job de despliegue; ver scripts/k8s-deploy.sh.
+---
+# Punto de entrada: el ingress gateway de Istio escucha en el puerto 80
+apiVersion: networking.istio.io/v1
+kind: Gateway
+metadata:
+  name: ms-productos-gateway
+  namespace: app
+spec:
+  selector:
+    istio: ingressgateway
+  servers:
+    - port:
+        number: 80
+        name: http
+        protocol: HTTP
+      hosts:
+        - "*"
+---
+# Enrutamiento: solo se publica la API y el health; el resto de Actuator
+# (por ejemplo /actuator/prometheus) queda accesible solo dentro del cluster
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: ms-productos
+  namespace: app
+spec:
+  hosts:
+    - "*"
+  gateways:
+    - ms-productos-gateway
+  http:
+    - name: api
+      match:
+        - uri:
+            prefix: /api/v1/productos
+        - uri:
+            prefix: /actuator/health
+      route:
+        - destination:
+            host: ms-productos.app.svc.cluster.local
+            port:
+              number: 9095
+      timeout: 10s
+      # Solo se reintentan fallas de conexion: reintentar un 5xx podria
+      # duplicar un POST que si alcanzo a crear el producto
+      retries:
+        attempts: 2
+        perTryTimeout: 4s
+        retryOn: connect-failure,refused-stream,unavailable
+---
+# Politicas de trafico hacia los pods de ms-productos
+apiVersion: networking.istio.io/v1
+kind: DestinationRule
+metadata:
+  name: ms-productos
+  namespace: app
+spec:
+  host: ms-productos.app.svc.cluster.local
+  trafficPolicy:
+    tls:
+      mode: ISTIO_MUTUAL
+    # Balanceo hacia la replica con menos solicitudes en curso
+    loadBalancer:
+      simple: LEAST_REQUEST
+    # Limita conexiones y solicitudes pendientes para proteger al servicio
+    connectionPool:
+      tcp:
+        maxConnections: 100
+      http:
+        http1MaxPendingRequests: 50
+        maxRequestsPerConnection: 20
+    # Saca del balanceo por 30s a una replica que responde 5 errores 5xx seguidos
+    outlierDetection:
+      consecutive5xxErrors: 5
+      interval: 10s
+      baseEjectionTime: 30s
+      maxEjectionPercent: 50
+---
+# mTLS obligatorio: ms-productos solo acepta trafico cifrado de otros
+# workloads del mesh (el ingress gateway incluido)
+apiVersion: security.istio.io/v1
+kind: PeerAuthentication
+metadata:
+  name: ms-productos-mtls
+  namespace: app
+spec:
+  selector:
+    matchLabels:
+      app: ms-productos
+  mtls:
+    mode: STRICT

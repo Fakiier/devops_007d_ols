@@ -170,12 +170,14 @@ jobs:
             ${{ env.IMAGE }}:${{ github.sha }}
             ${{ env.IMAGE }}:${{ env.BRANCH_TAG }}
 
-  deploy:
+  # Staging: despliega en un cluster efimero con Istio y ejecuta las pruebas de aceptacion.
+  # En main, produccion solo se despliega si este job pasa.
+  deploy-staging:
     runs-on: ubuntu-latest
     needs: push-ghcr
     if: github.event_name == 'push' && (github.ref == 'refs/heads/develop' || github.ref == 'refs/heads/main')
     environment:
-      name: ${{ github.ref_name == 'main' && 'production' || 'staging' }}
+      name: staging
     permissions:
       contents: read
       packages: read
@@ -208,68 +210,150 @@ jobs:
       - name: Crear el cluster de Kubernetes (kind)
         uses: helm/kind-action@ea822c7bf1874f08e5a491df991c228edffc3376 # v1.15.2
         with:
-          cluster_name: devops
+          cluster_name: staging
 
       - name: Cargar la imagen en el cluster
-        run: kind load docker-image ms-productos:local --name devops
+        run: kind load docker-image ms-productos:local --name staging
 
-      - name: Instalar metrics-server (necesario para el autoscaling)
-        run: |
-          kubectl apply -f https://github.com/kubernetes-sigs/metrics-server/releases/download/v0.7.2/components.yaml
-          kubectl patch -n kube-system deployment metrics-server --type=json \
-            -p '[{"op":"add","path":"/spec/template/spec/containers/0/args/-","value":"--kubelet-insecure-tls"}]'
+      - name: Desplegar Istio, MySQL y ms-productos
+        run: bash scripts/k8s-deploy.sh
 
-      - name: Crear namespaces
+      - name: Abrir el ingress gateway de Istio
         run: |
-          kubectl apply -f k8s/00-namespace.yaml
-          kubectl create namespace monitoring --dry-run=client -o yaml | kubectl apply -f -
+          kubectl -n istio-system port-forward svc/istio-ingressgateway 8080:80 > /tmp/port-forward.log 2>&1 &
+          for i in $(seq 1 30); do
+            curl -s -o /dev/null http://localhost:8080/actuator/health && exit 0
+            sleep 2
+          done
+          echo "El gateway no respondio"; cat /tmp/port-forward.log; exit 1
 
-      - name: Desplegar monitoring (si hay manifiestos de Kubernetes)
-        run: |
-          if [ -d monitoring/k8s ]; then
-            kubectl apply -f monitoring/k8s/
-          else
-            echo "monitoring/k8s no existe todavia: se omite el monitoreo"
-          fi
+      - name: Pruebas de aceptacion (a traves de Istio)
+        env:
+          JWT_SECRET: ${{ env.JWT_PASS }}
+          EXPECT_ISTIO: "true"
+          REPORT_FILE: acceptance-report.md
+        run: bash scripts/acceptance-tests.sh http://localhost:8080
 
-      - name: Desplegar la aplicacion y MySQL
+      - name: Metricas del mesh recolectadas por Istio
+        if: always()
         run: |
-          # La clave de MySQL se genera en cada despliegue (la del archivo es solo para pruebas locales)
-          sed -e "s/cambiar-esta-clave/${MYSQL_PASS}/" -e "s/cambiar-jwt-secret-0123456789abcdef0123/${JWT_PASS}/" k8s/01-config.yaml | kubectl apply -f -
-          kubectl apply -f k8s/02-mysql.yaml
-          kubectl apply -f k8s/03-app.yaml
-          kubectl apply -f k8s/04-hpa.yaml
+          kubectl -n istio-system port-forward svc/prometheus 9090:9090 > /dev/null 2>&1 &
+          sleep 20  # Prometheus recolecta cada 15 segundos
+          {
+            echo "### Metricas de Istio (Prometheus del mesh)"
+            echo
+            echo "| Codigo de respuesta | Solicitudes a ms-productos |"
+            echo "|---|---|"
+            curl -s http://localhost:9090/api/v1/query \
+              --data-urlencode 'query=sum by (response_code) (istio_requests_total{destination_workload="ms-productos",reporter="destination"})' \
+              | jq -r '.data.result[] | "| \(.metric.response_code) | \(.value[1]) |"'
+          } >> acceptance-report.md || true
 
-      - name: Esperar a que MySQL y ms-productos esten listos
+      - name: Publicar el resultado en el resumen
+        if: always()
         run: |
-          kubectl -n app rollout status deployment/mysql --timeout=240s
-          kubectl -n app rollout status deployment/ms-productos --timeout=300s
-          kubectl -n app get pods
-          kubectl -n app get hpa
+          [ -f acceptance-report.md ] && cat acceptance-report.md >> $GITHUB_STEP_SUMMARY
+          {
+            echo
+            echo "### Despliegue en staging"
+            echo "- Commit: ${{ github.sha }}"
+            echo "- Imagen: $APP_IMAGE"
+            echo "- Cluster: kind (staging) con Istio, namespace app"
+            echo "- Ejecucion: ${{ github.run_id }}"
+          } >> $GITHUB_STEP_SUMMARY
 
-      - name: Prueba de humo
-        run: |
-          kubectl -n app port-forward svc/ms-productos 9095:9095 &
-          PF_PID=$!
-          sleep 8
-          code=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:9095/api/v1/productos)
-          echo "HTTP $code"
-          kill $PF_PID
-          case "$code" in 200|401|403) exit 0 ;; *) exit 1 ;; esac
+      - name: Subir reporte de aceptacion
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reporte-aceptacion
+          path: acceptance-report.md
+          if-no-files-found: ignore
 
       - name: Diagnostico si el despliegue falla
         if: failure()
         run: |
           kubectl get pods -A
           kubectl -n app describe pods
-          kubectl -n app logs deployment/ms-productos --tail=100 || true
+          kubectl -n app logs deployment/ms-productos -c ms-productos --tail=100 || true
+          kubectl -n app logs deployment/ms-productos -c istio-proxy --tail=50 || true
+
+  # Produccion: solo en main, despues de pasar las pruebas de aceptacion en staging.
+  # El environment "production" exige la aprobacion de un revisor en GitHub.
+  deploy-production:
+    runs-on: ubuntu-latest
+    needs: deploy-staging
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    environment:
+      name: production
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - name: Descargar el codigo
+        uses: actions/checkout@v7
+
+      - name: Preparar variables
+        run: |
+          echo "APP_IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}:${GITHUB_SHA}" >> $GITHUB_ENV
+          MYSQL_PASS=$(openssl rand -hex 16)
+          echo "::add-mask::$MYSQL_PASS"
+          echo "MYSQL_PASS=$MYSQL_PASS" >> $GITHUB_ENV
+          JWT_PASS=$(openssl rand -hex 32)
+          echo "::add-mask::$JWT_PASS"
+          echo "JWT_PASS=$JWT_PASS" >> $GITHUB_ENV
+
+      - name: Login en ghcr.io
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Descargar la misma imagen validada en staging
+        run: |
+          docker pull "$APP_IMAGE"
+          docker tag "$APP_IMAGE" ms-productos:local
+
+      - name: Crear el cluster de Kubernetes (kind)
+        uses: helm/kind-action@ea822c7bf1874f08e5a491df991c228edffc3376 # v1.15.2
+        with:
+          cluster_name: production
+
+      - name: Cargar la imagen en el cluster
+        run: kind load docker-image ms-productos:local --name production
+
+      - name: Desplegar Istio, MySQL y ms-productos
+        run: bash scripts/k8s-deploy.sh
+
+      - name: Prueba de humo a traves de Istio
+        run: |
+          kubectl -n istio-system port-forward svc/istio-ingressgateway 8080:80 > /dev/null 2>&1 &
+          for i in $(seq 1 30); do
+            code=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:8080/actuator/health || true)
+            [ "$code" = "200" ] && break
+            sleep 2
+          done
+          echo "health: HTTP $code"
+          [ "$code" = "200" ] || exit 1
+          code=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:8080/api/v1/productos)
+          echo "api sin token: HTTP $code"
+          case "$code" in 401|403) exit 0 ;; *) exit 1 ;; esac
+
+      - name: Diagnostico si el despliegue falla
+        if: failure()
+        run: |
+          kubectl get pods -A
+          kubectl -n app describe pods
+          kubectl -n app logs deployment/ms-productos -c ms-productos --tail=100 || true
 
       - name: Registrar trazabilidad
         run: |
           {
-            echo "### Despliegue en ${{ github.ref_name }}"
+            echo "### Despliegue en produccion"
             echo "- Commit: ${{ github.sha }}"
-            echo "- Imagen: $APP_IMAGE"
-            echo "- Cluster: kind (devops), namespace app"
+            echo "- Imagen: $APP_IMAGE (la misma que paso las pruebas de aceptacion en staging)"
+            echo "- Cluster: kind (production) con Istio, namespace app"
+            echo "- Aprobado por: revisor del environment production"
             echo "- Ejecucion: ${{ github.run_id }}"
           } >> $GITHUB_STEP_SUMMARY
