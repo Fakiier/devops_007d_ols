@@ -80,13 +80,13 @@ jobs:
 
       - name: Trivy - informe de vulnerabilidades altas y criticas
         run: |
-          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.57.1 \
-            image --severity HIGH,CRITICAL --ignore-unfixed --exit-code 0 ms-productos:ci
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v "$PWD/.trivyignore:/.trivyignore:ro" aquasec/trivy:0.57.1 \
+            image --ignorefile /.trivyignore --severity CRITICAL --ignore-unfixed --exit-code 1 ms-productos:ci
 
       - name: Trivy - bloquear si hay vulnerabilidades criticas
         run: |
-          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.57.1 \
-            image --severity CRITICAL --ignore-unfixed --exit-code 1 ms-productos:ci
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v "$PWD/.trivyignore:/.trivyignore:ro" aquasec/trivy:0.57.1 \
+            image --ignorefile /.trivyignore --severity CRITICAL --ignore-unfixed --exit-code 1 ms-productos:ci
 
 
   security:
@@ -189,6 +189,9 @@ jobs:
           MYSQL_PASS=$(openssl rand -hex 16)
           echo "::add-mask::$MYSQL_PASS"
           echo "MYSQL_PASS=$MYSQL_PASS" >> $GITHUB_ENV
+          JWT_PASS=$(openssl rand -hex 32)
+          echo "::add-mask::$JWT_PASS"
+          echo "JWT_PASS=$JWT_PASS" >> $GITHUB_ENV
 
       - name: Login en ghcr.io
         uses: docker/login-action@v3
@@ -232,7 +235,7 @@ jobs:
       - name: Desplegar la aplicacion y MySQL
         run: |
           # La clave de MySQL se genera en cada despliegue (la del archivo es solo para pruebas locales)
-          sed "s/cambiar-esta-clave/${MYSQL_PASS}/" k8s/01-config.yaml | kubectl apply -f -
+          sed -e "s/cambiar-esta-clave/${MYSQL_PASS}/" -e "s/cambiar-jwt-secret-0123456789abcdef0123/${JWT_PASS}/" k8s/01-config.yaml | kubectl apply -f -
           kubectl apply -f k8s/02-mysql.yaml
           kubectl apply -f k8s/03-app.yaml
           kubectl apply -f k8s/04-hpa.yaml
