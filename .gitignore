@@ -34,3 +34,7 @@ build/
 
 .env
 logs/
+
+# Istio descargado por scripts/k8s-deploy.sh
+istio-*/
+acceptance-report.md

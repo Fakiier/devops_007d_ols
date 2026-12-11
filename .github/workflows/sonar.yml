@@ -1,8 +1,15 @@
 name: SonarQube
 
-# El plan gratuito de SonarQube Cloud solo analiza la rama principal (main).
+# Analiza cada Pull Request hacia main y cada push a main.
+# El repositorio es publico, asi que el plan gratuito de SonarQube Cloud permite analizar PR.
+# Con sonar.qualitygate.wait=true el job falla si no se cumple el quality gate, y como
+# "sonar-scan" es un check obligatorio en la proteccion de main, el PR no se puede mergear
+# (y por lo tanto no se despliega en produccion).
 on:
   push:
+    branches:
+      - main
+  pull_request:
     branches:
       - main
 
