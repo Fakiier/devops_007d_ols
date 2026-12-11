@@ -187,6 +187,12 @@ jobs:
       - name: Cargar la imagen en el cluster
         run: kind load docker-image ms-productos:local --name devops
 
+      - name: Instalar metrics-server (necesario para el autoscaling)
+        run: |
+          kubectl apply -f https://github.com/kubernetes-sigs/metrics-server/releases/download/v0.7.2/components.yaml
+          kubectl patch -n kube-system deployment metrics-server --type=json \
+            -p '[{"op":"add","path":"/spec/template/spec/containers/0/args/-","value":"--kubelet-insecure-tls"}]'
+
       - name: Crear namespaces
         run: |
           kubectl apply -f k8s/00-namespace.yaml
@@ -206,12 +212,14 @@ jobs:
           sed "s/cambiar-esta-clave/${MYSQL_PASS}/" k8s/01-config.yaml | kubectl apply -f -
           kubectl apply -f k8s/02-mysql.yaml
           kubectl apply -f k8s/03-app.yaml
+          kubectl apply -f k8s/04-hpa.yaml
 
       - name: Esperar a que MySQL y ms-productos esten listos
         run: |
           kubectl -n app rollout status deployment/mysql --timeout=240s
           kubectl -n app rollout status deployment/ms-productos --timeout=300s
           kubectl -n app get pods
+          kubectl -n app get hpa
 
       - name: Prueba de humo
         run: |
