@@ -44,8 +44,7 @@ jobs:
           args: >
             -Dsonar.organization=fakiier
             -Dsonar.projectKey=Fakiier_devops_007d_ols
-            -Dsonar.sources=src/main/java
-            -Dsonar.tests=src/test/java
             -Dsonar.java.binaries=target/classes
             -Dsonar.coverage.jacoco.xmlReportPaths=target/site/jacoco/jacoco.xml
             -Dsonar.qualitygate.wait=true
+            -Dsonar.coverage.exclusions=scripts/**
